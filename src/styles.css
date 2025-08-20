@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}
+
+body { font-feature-settings: 'ss01' on, 'ss02' on; }
+
+html { color-scheme: light dark; }
+
+/* Smooth color transition */
+* { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+
+.gradient-text {
+  background: linear-gradient(90deg,#38bdf8,#818cf8,#c084fc);
+  -webkit-background-clip: text;
+  color: transparent;
+}

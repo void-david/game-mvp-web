@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/spec/main/schemas/project-config.schema.json",
+  "name": "game-mvp-web",
+  "description": "SaaS landing page MVP (Game MVP Platform) built with Vite + React + Tailwind.",
+  "version": "0.1.0",
+  "scm": {
+    "type": "git",
+    "remote": {
+      "provider": "github",
+  "owner": "REPLACE_ME_GITHUB_USERNAME",
+      "repo": "game-mvp-web"
+    },
+    "defaultBranch": "main"
+  },
+  "tasks": [
+    {
+      "name": "init-repo",
+      "description": "Initialize local git repository, commit all files, set remote, and push main branch.",
+      "steps": [
+        { "run": "git init" },
+        { "run": "git add ." },
+        { "run": "git commit -m 'chore: initial commit (landing page MVP)'" },
+        { "run": "git branch -M main" },
+  { "run": "git remote add origin git@github.com:REPLACE_ME_GITHUB_USERNAME/game-mvp-web.git" },
+        { "run": "git push -u origin main" }
+      ]
+    },
+    {
+      "name": "push-update",
+      "description": "Stage, commit, and push incremental changes to main.",
+      "steps": [
+        { "run": "git add ." },
+        { "run": "git commit -m 'chore: update' || echo 'No changes to commit'" },
+        { "run": "git push" }
+      ]
+    },
+    {
+      "name": "new-feature-branch",
+      "description": "Create a feature branch off main, commit changes, and push.",
+      "inputs": [
+        { "name": "branch", "prompt": "Feature branch name" },
+        { "name": "message", "prompt": "Commit message" }
+      ],
+      "steps": [
+        { "run": "git fetch origin" },
+        { "run": "git checkout main" },
+        { "run": "git pull --ff-only origin main" },
+        { "run": "git checkout -b ${branch}" },
+        { "run": "git add ." },
+        { "run": "git commit -m '${message}' || echo 'No changes to commit'" },
+        { "run": "git push -u origin ${branch}" }
+      ]
+    }
+  ]
+}
