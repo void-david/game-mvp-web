@@ -7,7 +7,7 @@
     "type": "git",
     "remote": {
       "provider": "github",
-  "owner": "REPLACE_ME_GITHUB_USERNAME",
+  "owner": "void-david",
       "repo": "game-mvp-web"
     },
     "defaultBranch": "main"
@@ -21,7 +21,7 @@
         { "run": "git add ." },
         { "run": "git commit -m 'chore: initial commit (landing page MVP)'" },
         { "run": "git branch -M main" },
-  { "run": "git remote add origin git@github.com:REPLACE_ME_GITHUB_USERNAME/game-mvp-web.git" },
+  { "run": "git remote add origin git@github.com:void-david/game-mvp-web.git" },
         { "run": "git push -u origin main" }
       ]
     },
@@ -52,4 +52,5 @@
       ]
     }
   ]
+  ,"notes": "If SSH is blocked or key not added, use HTTPS remote. Run: git remote set-url origin https://github.com/void-david/game-mvp-web.git"
 }
